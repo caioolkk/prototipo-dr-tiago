@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173047" />
+  <meta name="description" content="Dr. Tiago Pereira — Saúde Vascular. Avaliação, prevenção e tratamento vascular com cuidado, precisão e acolhimento." />
+  <title>Dr. Tiago Pereira | Saúde Vascular</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#173047;
+      --navy-2:#102638;
+      --navy-3:#0b1d2c;
+      --rust:#8c3f33;
+      --copper:#b9785e;
+      --sand:#d9cfc5;
+      --cream:#f5efe9;
+      --paper:#fbf8f4;
+      --taupe:#a49386;
+      --text:#1c2933;
+      --muted:#6f7c85;
+      --white:#fff;
+      --shadow:0 24px 70px rgba(10,31,47,.14);
+      --radius:28px;
+      --serif:'Cormorant Garamond',serif;
+      --sans:'Montserrat',sans-serif;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);color:var(--text);background:var(--paper);overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
+
+    .container{width:min(1180px,calc(100% - 40px));margin:auto}
+    .eyebrow{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);font-weight:600}
+    .section-title{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.4rem);line-height:.98;font-weight:600;color:var(--navy)}
+    .section-copy{color:var(--muted);line-height:1.85;max-width:620px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.88rem;transition:.3s ease;cursor:pointer}
+    .btn-primary{background:var(--rust);color:white;box-shadow:0 12px 30px rgba(140,63,51,.28)}
+    .btn-primary:hover{transform:translateY(-2px);background:#a44e3f}
+    .btn-secondary{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+    .btn-secondary:hover{background:rgba(255,255,255,.13)}
+
+    header{position:fixed;inset:0 0 auto;z-index:100;padding:18px 0;transition:.35s ease}
+    header.scrolled{background:rgba(14,35,52,.93);backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(7,25,38,.22);padding:11px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:14px;color:#fff}
+    .brand-mark{width:48px;height:58px;border:1.5px solid var(--copper);border-radius:50%;position:relative;display:grid;place-items:center}
+    .brand-mark svg{width:30px;height:40px}
+    .brand-name{font-family:var(--serif);font-size:1.48rem;line-height:1}
+    .brand-sub{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:28px;color:rgba(255,255,255,.84);font-size:.83rem}
+    .nav-links a{position:relative;padding:8px 0}
+    .nav-links a:after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--copper);transition:.3s}
+    .nav-links a:hover:after{width:100%}
+    .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.65rem;cursor:pointer}
+
+    .hero{min-height:100svh;background:linear-gradient(115deg,rgba(8,28,43,.98) 0%,rgba(19,47,69,.95) 48%,rgba(13,34,50,.85) 100%);color:white;position:relative;display:grid;align-items:center;overflow:hidden}
+    .hero:before{content:'';position:absolute;width:620px;height:620px;border-radius:50%;right:-160px;top:-80px;background:radial-gradient(circle,rgba(185,120,94,.2),transparent 68%);filter:blur(8px)}
+    .hero:after{content:'';position:absolute;inset:auto 0 0;height:150px;background:var(--paper);clip-path:ellipse(62% 34% at 50% 100%)}
+    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:60px;padding:140px 0 120px}
+    .hero h1{font-family:var(--serif);font-size:clamp(3.7rem,7.5vw,7rem);line-height:.83;font-weight:600;letter-spacing:-.03em;max-width:720px}
+    .hero h1 span{display:block;color:var(--copper);font-style:italic}
+    .hero p{margin:28px 0 34px;max-width:600px;font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.72)}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .hero-note{display:flex;align-items:center;gap:12px;margin-top:35px;color:rgba(255,255,255,.58);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+    .hero-note i{width:36px;height:1px;background:var(--copper)}
+
+    .leg-visual{position:relative;height:650px;display:flex;align-items:center;justify-content:center}
+    .leg-silhouette{position:absolute;right:5%;height:92%;width:58%;border-radius:45% 35% 22% 30%/18% 22% 45% 40%;background:linear-gradient(100deg,rgba(255,255,255,.03),rgba(255,255,255,.16));filter:drop-shadow(-25px 25px 45px rgba(0,0,0,.28));transform:rotate(4deg)}
+    .vein-svg{position:relative;width:74%;height:90%;filter:drop-shadow(0 0 10px rgba(185,120,94,.25))}
+    .floating-card{position:absolute;left:0;bottom:80px;width:245px;padding:22px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.08);backdrop-filter:blur(18px);box-shadow:0 25px 70px rgba(0,0,0,.2);animation:float 5s ease-in-out infinite}
+    .floating-card strong{display:block;font-family:var(--serif);font-size:1.55rem;margin-bottom:5px}
+    .floating-card span{font-size:.72rem;color:rgba(255,255,255,.62);line-height:1.55}
+    @keyframes float{50%{transform:translateY(-12px)}}
+
+    .trust-strip{position:relative;z-index:3;margin-top:-40px}
+    .trust-box{background:white;border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+    .trust-item{padding:28px;border-right:1px solid #eee5df}
+    .trust-item:last-child{border-right:0}
+    .trust-item strong{font-family:var(--serif);font-size:1.8rem;color:var(--navy);display:block}
+    .trust-item span{color:var(--muted);font-size:.75rem;line-height:1.5}
+
+    section{padding:110px 0}
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:85px;align-items:center}
+    .about-visual{position:relative}
+    .about-image{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#ece3dc}
+    .about-image img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center}
+    .about-badge{position:absolute;right:-28px;bottom:38px;background:var(--rust);color:white;padding:24px;border-radius:20px;width:185px;box-shadow:0 20px 45px rgba(140,63,51,.25)}
+    .about-badge strong{font-family:var(--serif);font-size:2.6rem;display:block;line-height:.8}
+    .about-badge span{font-size:.72rem;line-height:1.5;display:block;margin-top:9px}
+    .about-content .section-copy{margin:26px 0 28px}
+    .signature{font-family:var(--serif);font-size:1.8rem;color:var(--navy);font-style:italic}
+    .credentials{display:flex;gap:28px;margin-top:18px;color:var(--muted);font-size:.77rem}
+
+    .services{background:var(--cream);position:relative}
+    .services-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .service-card{background:white;border-radius:24px;padding:34px;min-height:330px;position:relative;overflow:hidden;border:1px solid rgba(23,48,71,.06);transition:.35s;box-shadow:0 8px 26px rgba(18,42,61,.05)}
+    .service-card:hover{transform:translateY(-9px);box-shadow:0 22px 55px rgba(18,42,61,.12)}
+    .service-card:after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;right:-75px;bottom:-75px;background:rgba(140,63,51,.08);transition:.35s}
+    .service-card:hover:after{transform:scale(1.25)}
+    .service-icon{width:58px;height:58px;border-radius:17px;background:var(--navy);color:var(--copper);display:grid;place-items:center;font-size:1.45rem;margin-bottom:28px}
+    .service-card h3{font-family:var(--serif);font-size:2rem;color:var(--navy);margin-bottom:14px}
+    .service-card p{font-size:.86rem;color:var(--muted);line-height:1.75}
+    .service-link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:var(--rust);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+
+    .symptoms-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .symptom-list{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .symptom{display:flex;gap:13px;align-items:flex-start;padding:17px;border-radius:15px;background:white;box-shadow:0 8px 24px rgba(16,38,56,.06)}
+    .symptom i{width:30px;height:30px;border-radius:50%;background:rgba(140,63,51,.1);display:grid;place-items:center;color:var(--rust);font-style:normal;flex:none}
+    .symptom span{font-size:.82rem;line-height:1.5;color:#4d5c66}
+    .poster-frame{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+    .poster-frame img{width:100%;max-height:720px;object-fit:cover}
+    .poster-frame:after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.2);border-radius:inherit;pointer-events:none}
+
+    .experience{background:var(--navy);color:white;overflow:hidden;position:relative}
+    .experience:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,rgba(185,120,94,.16),transparent 35%)}
+    .experience-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;position:relative}
+    .experience .section-title{color:white}
+    .experience .section-copy{color:rgba(255,255,255,.64);margin:24px 0 34px}
+    .steps{display:grid;gap:18px}
+    .step{display:grid;grid-template-columns:58px 1fr;gap:18px;padding:22px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+    .step-num{width:58px;height:58px;border-radius:50%;border:1px solid var(--copper);display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem;color:var(--copper)}
+    .step h4{font-family:var(--serif);font-size:1.55rem;margin-bottom:6px}
+    .step p{font-size:.79rem;color:rgba(255,255,255,.58);line-height:1.6}
+
+    .brand-showcase{padding-top:95px}
+    .brand-showcase img{border-radius:26px;box-shadow:var(--shadow)}
+
+    .testimonials{background:var(--cream)}
+    .testimonial-wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:60px;align-items:center}
+    .quote-card{background:white;padding:46px;border-radius:28px;box-shadow:var(--shadow);position:relative}
+    .quote-mark{font-family:var(--serif);font-size:8rem;line-height:.5;color:rgba(140,63,51,.13);position:absolute;top:40px;right:35px}
+    .quote-card p{font-family:var(--serif);font-size:2rem;line-height:1.35;color:var(--navy);position:relative}
+    .patient{margin-top:25px;display:flex;align-items:center;gap:14px}
+    .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--sand),var(--taupe))}
+    .patient strong{font-size:.82rem;display:block}
+    .patient span{font-size:.7rem;color:var(--muted)}
+
+    .contact{position:relative}
+    .contact-box{background:var(--navy);border-radius:34px;padding:70px;display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;color:white;box-shadow:var(--shadow)}
+    .contact-box .section-title{color:white}
+    .contact-box .section-copy{color:rgba(255,255,255,.62);margin-top:20px}
+    .contact-details{margin-top:35px;display:grid;gap:18px}
+    .contact-line{display:flex;gap:14px;align-items:center;font-size:.82rem;color:rgba(255,255,255,.8)}
+    .contact-line i{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--copper);font-style:normal}
+    .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form .full{grid-column:1/-1}
+    .field{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:15px 17px;color:white;outline:none;transition:.25s;width:100%}
+    .field::placeholder{color:rgba(255,255,255,.42)}
+    .field:focus{border-color:var(--copper);background:rgba(255,255,255,.11)}
+    textarea.field{min-height:120px;resize:vertical}
+
+    footer{background:var(--navy-3);color:white;padding:55px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:45px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .footer-copy{margin-top:20px;max-width:400px;color:rgba(255,255,255,.48);font-size:.78rem;line-height:1.7}
+    .footer-col h4{font-family:var(--serif);font-size:1.3rem;margin-bottom:16px;color:var(--copper)}
+    .footer-col a{display:block;color:rgba(255,255,255,.55);font-size:.76rem;margin:10px 0}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:24px;color:rgba(255,255,255,.35);font-size:.67rem}
+
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .whatsapp{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:white;font-size:1.45rem;box-shadow:0 10px 30px rgba(0,0,0,.22);z-index:90;transition:.3s}
+    .whatsapp:hover{transform:scale(1.08)}
+
+    @media(max-width:980px){
+      .nav-links{position:fixed;inset:80px 20px auto;background:rgba(12,32,47,.98);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px;display:none;flex-direction:column;align-items:flex-start;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+      .nav-links.open{display:flex}.menu-btn{display:block}
+      .hero-grid,.about-grid,.symptoms-grid,.experience-grid,.testimonial-wrap,.contact-box{grid-template-columns:1fr}
+      .hero-grid{padding-top:130px;gap:10px}.leg-visual{height:480px}.floating-card{left:5%}
+      .about-grid{gap:50px}.about-visual{max-width:640px}.about-badge{right:16px}
+      .services-grid{grid-template-columns:1fr 1fr}.contact-box{padding:50px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}
+    }
+    @media(max-width:680px){
+      .container{width:min(100% - 28px,1180px)}
+      section{padding:78px 0}.hero:after{height:80px}
+      .hero-grid{padding-bottom:90px}.hero h1{font-size:3.8rem}.hero p{font-size:.92rem}.hero-actions .btn{width:100%}
+      .leg-visual{height:420px}.leg-silhouette{right:-12%;width:78%}.vein-svg{width:88%}.floating-card{width:210px;bottom:38px}
+      .trust-box{grid-template-columns:1fr 1fr}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid #eee5df}
+      .services-head{align-items:flex-start;flex-direction:column}.services-grid{grid-template-columns:1fr}.service-card{min-height:auto}
+      .symptom-list{grid-template-columns:1fr}.contact-box{padding:34px 22px;border-radius:24px}.form{grid-template-columns:1fr}.form .full{grid-column:auto}
+      .testimonial-wrap{gap:30px}.quote-card{padding:32px}.quote-card p{font-size:1.55rem}
+      .footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.footer-bottom{flex-direction:column}
+      .brand-name{font-size:1.25rem}.brand-mark{width:41px;height:49px}
+    }
+
+
+    /* =========================================================
+       CORREÇÃO RESPONSIVA REAL — MOBILE FIRST OVERRIDES
+       Mantida no final do CSS para sobrescrever regras anteriores.
+    ========================================================= */
+    html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+    *,*::before,*::after{box-sizing:border-box}
+    main,section,.container,.nav,.hero-grid,.about-grid,.services-grid,.symptoms-grid,
+    .experience-grid,.testimonial-wrap,.contact-box,.footer-grid,.steps,.form{min-width:0}
+    img,svg,video,iframe,canvas{max-width:100%;height:auto}
+    input,textarea,button,select{min-width:0;max-width:100%}
+    h1,h2,h3,h4,p,a,span{overflow-wrap:break-word}
+
+    @media (max-width: 768px){
+      :root{--radius:20px}
+
+      .container{width:calc(100% - 28px);max-width:none;margin-inline:auto}
+      section{padding:68px 0}
+      section[id]{scroll-margin-top:82px}
+
+      header{padding:10px 0}
+      header.scrolled{padding:8px 0}
+      .nav{gap:10px}
+      .brand{flex:1;min-width:0;gap:10px}
+      .brand>span:last-child{min-width:0}
+      .brand-mark{width:38px;height:46px;flex:0 0 38px}
+      .brand-mark svg{width:24px;height:34px}
+      .brand-name{display:block;font-size:clamp(1rem,5vw,1.22rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .brand-sub{display:block;font-size:.49rem;letter-spacing:.16em;white-space:nowrap}
+      .menu-btn{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.06);font-size:1.35rem}
+
+      .nav-links{
+        position:fixed;
+        top:70px;
+        left:14px;
+        right:14px;
+        bottom:auto;
+        width:auto;
+        max-height:calc(100dvh - 84px);
+        overflow-y:auto;
+        padding:18px;
+        gap:5px;
+        border-radius:18px;
+        align-items:stretch;
+      }
+      .nav-links a:not(.btn){width:100%;padding:13px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+      .nav-links a:not(.btn):last-of-type{border-bottom:0}
+      .nav-links .btn{width:100%;margin-top:10px}
+
+      .hero{min-height:auto;display:block}
+      .hero::before{width:380px;height:380px;right:-220px;top:40px}
+      .hero::after{height:58px;clip-path:ellipse(78% 38% at 50% 100%)}
+      .hero-grid{
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        gap:16px;
+        padding:108px 0 82px;
+      }
+      .hero-grid>div{width:100%;min-width:0}
+      .eyebrow{font-size:.66rem;letter-spacing:.16em}
+      .hero h1{font-size:clamp(2.85rem,14.5vw,4.15rem);line-height:.88;letter-spacing:-.025em;max-width:100%}
+      .hero p{font-size:.9rem;line-height:1.7;margin:22px 0 26px;max-width:100%}
+      .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+      .hero-actions .btn{width:100%;padding-inline:16px}
+      .hero-note{align-items:flex-start;font-size:.62rem;line-height:1.55;letter-spacing:.055em;margin-top:24px}
+      .hero-note i{flex:0 0 28px;margin-top:8px}
+
+      .leg-visual{width:100%;height:345px;min-height:0;overflow:hidden;margin-top:4px}
+      .leg-silhouette{right:-4%;width:68%;height:90%}
+      .vein-svg{width:82%;height:92%}
+      .floating-card{left:0;bottom:24px;width:min(205px,64vw);padding:16px;border-radius:16px}
+      .floating-card strong{font-size:1.28rem}
+      .floating-card span{font-size:.65rem}
+
+      .trust-strip{margin-top:-24px}
+      .trust-box{grid-template-columns:1fr 1fr;border-radius:18px}
+      .trust-item{padding:20px 16px}
+      .trust-item:nth-child(2){border-right:0}
+      .trust-item:nth-child(-n+2){border-bottom:1px solid #eee5df}
+      .trust-item strong{font-size:1.38rem;overflow-wrap:anywhere}
+      .trust-item span{font-size:.68rem}
+
+      .hero-grid,.about-grid,.symptoms-grid,.experience-grid,.testimonial-wrap,.contact-box{grid-template-columns:minmax(0,1fr)}
+      .about-grid,.symptoms-grid,.experience-grid,.testimonial-wrap,.contact-box{gap:34px}
+
+      .section-title{font-size:clamp(2.15rem,10.5vw,3.2rem);line-height:.98}
+      .section-copy{font-size:.86rem;line-height:1.75;max-width:100%}
+
+      .about-visual{width:100%;max-width:none}
+      .about-image{border-radius:20px}
+      .about-image img{width:100%;aspect-ratio:auto;object-fit:contain;object-position:center}
+      .about-badge{position:relative;right:auto;bottom:auto;width:calc(100% - 22px);margin:-22px auto 0;padding:18px;border-radius:16px}
+      .about-badge strong{font-size:2rem}
+      .credentials{display:grid;grid-template-columns:1fr;gap:8px;margin-top:18px}
+
+      .services-head{display:block;margin-bottom:30px}
+      .services-head .section-copy{margin-top:18px}
+      .services-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+      .service-card{min-height:0;padding:26px 21px;border-radius:19px}
+      .service-card h3{font-size:1.75rem}
+      .service-icon{width:52px;height:52px;margin-bottom:21px}
+
+      .symptom-list{grid-template-columns:minmax(0,1fr);gap:11px;margin-top:25px}
+      .symptom{padding:15px}
+      .poster-frame{width:100%;border-radius:20px}
+      .poster-frame img{width:100%;max-height:none;object-fit:contain}
+
+      .experience-grid{gap:32px}
+      .step{grid-template-columns:46px minmax(0,1fr);gap:13px;padding:16px}
+      .step-num{width:46px;height:46px;font-size:1.2rem}
+      .step h4{font-size:1.35rem}
+
+      .brand-showcase{padding-top:58px;padding-bottom:58px}
+      .brand-showcase img{width:100%;border-radius:18px}
+
+      .quote-card{padding:30px 21px;border-radius:20px}
+      .quote-mark{font-size:6rem;top:30px;right:18px}
+      .quote-card p{font-size:clamp(1.35rem,6.5vw,1.7rem);line-height:1.35}
+
+      .contact-box{padding:32px 19px;border-radius:21px}
+      .contact-details{gap:14px;margin-top:26px}
+      .contact-line{align-items:flex-start;min-width:0}
+      .contact-line i{flex:0 0 38px}
+      .contact-line span{min-width:0;overflow-wrap:anywhere;line-height:1.55}
+      .form{grid-template-columns:minmax(0,1fr);gap:11px}
+      .form .full{grid-column:auto}
+      .field{width:100%;font-size:16px;padding:14px}
+      textarea.field{min-height:105px}
+      .form .btn{width:100%}
+
+      footer{padding-top:45px}
+      .footer-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+      .footer-grid>div:first-child{grid-column:auto}
+      .footer-bottom{flex-direction:column;gap:8px;line-height:1.5}
+      .whatsapp{right:14px;bottom:14px;width:54px;height:54px}
+    }
+
+    @media (max-width: 430px){
+      .container{width:calc(100% - 22px)}
+      .brand-sub{display:none}
+      .brand-name{font-size:1.02rem}
+      .hero-grid{padding-top:96px}
+      .hero h1{font-size:clamp(2.62rem,14.5vw,3.7rem)}
+      .leg-visual{height:315px}
+      .leg-silhouette{right:-10%;width:75%}
+      .vein-svg{width:90%}
+      .trust-box{grid-template-columns:minmax(0,1fr)}
+      .trust-item{border-right:0;border-bottom:1px solid #eee5df}
+      .trust-item:nth-child(-n+2){border-bottom:1px solid #eee5df}
+      .trust-item:last-child{border-bottom:0}
+      .about-badge{width:calc(100% - 14px)}
+    }
+
+    @media (max-width: 350px){
+      .container{width:calc(100% - 18px)}
+      .brand-mark{width:34px;height:42px;flex-basis:34px}
+      .brand-name{font-size:.94rem}
+      .menu-btn{width:40px;height:40px;flex-basis:40px}
+      .hero h1{font-size:2.48rem}
+      .leg-visual{height:285px}
+      .floating-card{width:176px}
+      .contact-box{padding:28px 14px}
+    }
+
+    @media (max-height: 500px) and (orientation: landscape){
+      .hero-grid{padding-top:92px;padding-bottom:68px}
+      .leg-visual{height:290px}
+      .nav-links{max-height:calc(100dvh - 74px)}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+    }
+
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Página inicial">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="7" r="2.4" fill="#b9785e"/>
+            <path d="M20 14V49M20 30L11 23M20 39L30 29M20 45L12 38" stroke="#b9785e" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Dr. Tiago Pereira</span><span class="brand-sub">Saúde Vascular</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#sobre">Sobre</a><a href="#tratamentos">Tratamentos</a><a href="#sinais">Sinais de alerta</a><a href="#experiencia">Atendimento</a><a href="#contato">Contato</a>
+        <a class="btn btn-primary" href="#contato">Agendar consulta</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-controls="navLinks" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Cuidado que circula</div>
+          <h1>Suas pernas <span>merecem atenção.</span></h1>
+          <p>Prevenção, diagnóstico e tratamento vascular com precisão técnica, acolhimento e um plano de cuidado pensado para você.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary">Agendar avaliação <span>→</span></a>
+            <a href="#tratamentos" class="btn btn-secondary">Conhecer tratamentos</a>
+          </div>
+          <div class="hero-note"><i></i> Atendimento particular e por convênios selecionados</div>
+        </div>
+        <div class="leg-visual" aria-hidden="true">
+          <div class="leg-silhouette"></div>
+          <svg class="vein-svg" viewBox="0 0 430 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M261 22C260 110 255 160 244 210C233 262 222 311 227 370C234 463 267 544 272 680" stroke="#d9cfc5" stroke-width="9" stroke-linecap="round" opacity=".72"/>
+            <path d="M245 185C196 220 170 264 155 319M230 357C188 389 168 438 161 501M253 507C222 538 207 584 206 635" stroke="#b9785e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M204 217L180 185M170 286L132 266M172 401L131 389M217 556L181 535M164 481L129 512" stroke="#b9785e" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+            <path d="M250 150L292 115M241 275L289 242M237 418L292 397M263 587L314 565" stroke="#d9cfc5" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+          </svg>
+          <div class="floating-card"><strong>Saúde vascular</strong><span>Uma avaliação precoce pode evitar complicações e devolver qualidade de vida.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip container reveal">
+      <div class="trust-box">
+        <div class="trust-item"><strong>CRM 77429</strong><span>Registro profissional</span></div>
+        <div class="trust-item"><strong>RQE 65494</strong><span>Especialidade reconhecida</span></div>
+        <div class="trust-item"><strong>Consulta humanizada</strong><span>Escuta, clareza e acolhimento</span></div>
+        <div class="trust-item"><strong>Tecnologia</strong><span>Diagnóstico preciso e seguro</span></div>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-image"><img src="/cartao-visita.jpg" alt="Identidade visual e cartão de visita do Dr. Tiago Pereira"></div>
+          <div class="about-badge"><strong>Precisão</strong><span>Técnica que conduz, cuidado que acolhe.</span></div>
+        </div>
+        <div class="about-content reveal">
+          <div class="eyebrow">Sobre o especialista</div>
+          <h2 class="section-title">Medicina vascular com olhar humano.</h2>
+          <p class="section-copy">Cada sintoma conta uma história. O atendimento começa com escuta cuidadosa, avaliação clínica detalhada e explicações simples sobre cada etapa. O objetivo é oferecer segurança para você compreender sua saúde e participar das decisões do tratamento.</p>
+          <p class="section-copy">Do cuidado preventivo aos tratamentos mais modernos, cada conduta é individualizada para promover conforto, mobilidade e qualidade de vida.</p>
+          <div class="signature">Dr. Tiago Pereira</div>
+          <div class="credentials"><span>Cirurgia Vascular</span><span>Angiologia</span><span>Saúde das pernas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="tratamentos">
+      <div class="container">
+        <div class="services-head reveal">
+          <div><div class="eyebrow">Áreas de cuidado</div><h2 class="section-title">Tratamentos pensados para cada necessidade.</h2></div>
+          <p class="section-copy">Avaliação completa, diagnóstico preciso e acompanhamento próximo em todas as fases do cuidado vascular.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="service-icon">⌁</div><h3>Varizes</h3><p>Avaliação e tratamento de varizes e vasinhos com foco em saúde, estética, conforto e recuperação segura.</p><a href="#contato" class="service-link">Saiba mais →</a></article>
+          <article class="service-card reveal"><div class="service-icon">◉</div><h3>Doppler vascular</h3><p>Exame não invasivo para avaliar o fluxo sanguíneo e identificar alterações na circulação arterial e venosa.</p><a href="#contato" class="service-link">Saiba mais →</a></article>
+          <article class="service-card reveal"><div class="service-icon">✦</div><h3>Dor e inchaço</h3><p>Investigação cuidadosa de sintomas como peso nas pernas, cansaço, queimação, edema e desconforto.</p><a href="#contato" class="service-link">Saiba mais →</a></article>
+          <article class="service-card reveal"><div class="service-icon">↟</div><h3>Circulação arterial</h3><p>Prevenção e acompanhamento de doenças que reduzem o fluxo de sangue para pernas e pés.</p><a href="#contato" class="service-link">Saiba mais →</a></article>
+          <article class="service-card reveal"><div class="service-icon">◇</div><h3>Trombose</h3><p>Avaliação de risco, diagnóstico e acompanhamento para reduzir complicações e proteger sua saúde vascular.</p><a href="#contato" class="service-link">Saiba mais →</a></article>
+          <article class="service-card reveal"><div class="service-icon">✓</div><h3>Prevenção</h3><p>Check-up vascular para quem possui histórico familiar, diabetes, hipertensão ou permanece muito tempo sentado.</p><a href="#contato" class="service-link">Saiba mais →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sinais">
+      <div class="container symptoms-grid">
+        <div class="reveal">
+          <div class="eyebrow">Sinais de alerta</div>
+          <h2 class="section-title">Suas pernas dão sinais que você não deve ignorar.</h2>
+          <p class="section-copy" style="margin-top:24px">Alguns sintomas podem parecer comuns, mas merecem avaliação vascular, principalmente quando são frequentes, intensos ou surgem apenas de um lado.</p>
+          <div class="symptom-list">
+            <div class="symptom"><i>✓</i><span>Dor ou peso nas pernas</span></div>
+            <div class="symptom"><i>✓</i><span>Inchaço ao final do dia</span></div>
+            <div class="symptom"><i>✓</i><span>Vasinhos e varizes aparentes</span></div>
+            <div class="symptom"><i>✓</i><span>Cãibras e formigamentos</span></div>
+            <div class="symptom"><i>✓</i><span>Feridas que demoram a cicatrizar</span></div>
+            <div class="symptom"><i>✓</i><span>Mudança de cor ou temperatura</span></div>
+          </div>
+        </div>
+        <div class="poster-frame reveal"><img src="/post-saude-vascular.jpg" alt="Campanha sobre sinais de problemas vasculares nas pernas"></div>
+      </div>
+    </section>
+
+    <section class="experience" id="experiencia">
+      <div class="container experience-grid">
+        <div class="reveal"><div class="eyebrow">Jornada do paciente</div><h2 class="section-title">Um atendimento claro, leve e seguro.</h2><p class="section-copy">Você entende o que está acontecendo, quais são as opções e o motivo de cada recomendação. Sem pressa, sem dúvidas escondidas.</p><a class="btn btn-primary" href="#contato">Começar minha avaliação</a></div>
+        <div class="steps">
+          <div class="step reveal"><div class="step-num">01</div><div><h4>Escuta e avaliação</h4><p>Entendemos seus sintomas, sua rotina, histórico e objetivos.</p></div></div>
+          <div class="step reveal"><div class="step-num">02</div><div><h4>Diagnóstico</h4><p>Exames e investigação direcionada para identificar a causa com precisão.</p></div></div>
+          <div class="step reveal"><div class="step-num">03</div><div><h4>Plano individualizado</h4><p>Conduta personalizada, com explicação simples e expectativas realistas.</p></div></div>
+          <div class="step reveal"><div class="step-num">04</div><div><h4>Acompanhamento</h4><p>Orientação próxima para uma evolução segura e duradoura.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container testimonial-wrap">
+        <div class="reveal"><div class="eyebrow">Experiência dos pacientes</div><h2 class="section-title">Cuidado percebido em cada detalhe.</h2><p class="section-copy" style="margin-top:22px">Uma consulta acolhedora faz diferença desde o primeiro contato até o acompanhamento após o tratamento.</p></div>
+        <div class="quote-card reveal"><span class="quote-mark">“</span><p>“Fui atendida com muita atenção. Entendi meu diagnóstico e saí da consulta segura sobre o tratamento.”</p><div class="patient"><div class="avatar"></div><div><strong>Paciente verificada</strong><span>Avaliação de atendimento</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container contact-box reveal">
+        <div><div class="eyebrow">Agende sua consulta</div><h2 class="section-title">O primeiro passo é cuidar dos sinais.</h2><p class="section-copy">Preencha seus dados e nossa equipe entrará em contato para confirmar o melhor horário.</p><div class="contact-details"><div class="contact-line"><i>☎</i><span>(11) 99999-9999</span></div><div class="contact-line"><i>✉</i><span>contato@drtiagopereira.com.br</span></div><div class="contact-line"><i>⌖</i><span>Av. Paulista, 0000 — São Paulo, SP</span></div></div></div>
+        <form class="form" id="contactForm"><input class="field" type="text" placeholder="Seu nome" required><input class="field" type="tel" placeholder="WhatsApp" required><input class="field full" type="email" placeholder="Seu e-mail"><textarea class="field full" placeholder="Conte brevemente o que está sentindo"></textarea><button class="btn btn-primary full" type="submit">Solicitar agendamento</button></form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><div class="footer-grid"><div><a class="brand" href="#inicio"><span class="brand-mark"><svg viewBox="0 0 40 58" fill="none"><circle cx="20" cy="7" r="2.4" fill="#b9785e"/><path d="M20 14V49M20 30L11 23M20 39L30 29M20 45L12 38" stroke="#b9785e" stroke-width="2" stroke-linecap="round"/></svg></span><span><span class="brand-name">Dr. Tiago Pereira</span><span class="brand-sub">Saúde Vascular</span></span></a><p class="footer-copy">Cuidado vascular baseado em precisão, confiança e acolhimento. Informação clara para decisões seguras.</p></div><div class="footer-col"><h4>Navegação</h4><a href="#sobre">Sobre</a><a href="#tratamentos">Tratamentos</a><a href="#sinais">Sinais de alerta</a><a href="#contato">Contato</a></div><div class="footer-col"><h4>Informações</h4><a href="#">Política de privacidade</a><a href="#">Termos de uso</a><a href="#">Instagram</a><a href="#">WhatsApp</a></div></div><div class="footer-bottom"><span>© 2026 Dr. Tiago Pereira. Todos os direitos reservados.</span><span>CRM 77429 · RQE 65494</span></div></div></footer>
+
+  <a class="whatsapp" href="https://wa.me/5511999999999" target="_blank" aria-label="Conversar pelo WhatsApp">✆</a>
+
+  <script>
+    const header=document.getElementById('header');
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30));
+    menuBtn.addEventListener('click',()=>{
+      const isOpen=navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded',String(isOpen));
+      menuBtn.textContent=isOpen?'×':'☰';
+    });
+    const closeMenu=()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'};
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+    document.addEventListener('click',e=>{if(!navLinks.contains(e.target)&&!menuBtn.contains(e.target))closeMenu()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    document.getElementById('contactForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const btn=e.currentTarget.querySelector('button');
+      const old=btn.textContent;
+      btn.textContent='Solicitação enviada ✓';
+      btn.style.background='#2f6b57';
+      setTimeout(()=>{btn.textContent=old;btn.style.background='';e.currentTarget.reset()},2600);
+    });
+  </script>
+</body>
+</html>
